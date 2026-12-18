@@ -337,6 +337,11 @@ typedef NS_ENUM(NSInteger, UpdateMode) {
 
 #pragma mark Dynamic labels
 
+static NSString *protectionOverridePaneName(void)
+{
+    return NSLocalizedString(@"System & App Protection Override", @"corresponds to System & App Protection Override in system Privacy settings (macOS 27.3 and later)");
+}
+
 - (NSString *)buttonLabel:(BOOL)open label:(NSString *)label
 {
     if (open) {
@@ -350,6 +355,11 @@ typedef NS_ENUM(NSInteger, UpdateMode) {
 - (void)updatePermissionLabels
 {
     PermissionsManager *const permissions=self.appDelegate.permissionsManager;
+    if (permissions.protectionOverrideRequired) {
+        // the app can't request this permission, so the button only opens the pane
+        self.axButton.title=[self buttonLabel:YES label:protectionOverridePaneName()];
+        return;
+    }
     NSString *const ax=NSLocalizedString(@"Accessibility", @"corresponds to Accessibility in system Privacy settings");
     self.axButton.title=[self buttonLabel:permissions.accessibilityEnabled label:ax];
 }
@@ -479,8 +489,12 @@ static NSStackView *stack(NSUserInterfaceLayoutOrientation orientation, NSLayout
     PermissionsManager *const permissions=self.appDelegate.permissionsManager;
 
     self.axButton=[NSButton buttonWithTitle:@"" target:self action:@selector(buttonAXClicked:)];
-    NSView *const axView=[self permissionViewWithDescription:NSLocalizedString(@"Scroll Reverser needs Accessibility permission to modify your scrolling.", nil)
-                                                      button:self.axButton];
+    NSString *description=NSLocalizedString(@"Scroll Reverser needs Accessibility permission to modify your scrolling.", nil);
+    if (permissions.protectionOverrideRequired) {
+        NSString *const option=NSLocalizedString(@"Override System Protections", @"corresponds to the Override System Protections choice offered when adding an app to System & App Protection Override (macOS 27.3 and later)");
+        description=[NSString stringWithFormat:NSLocalizedString(@"Scroll Reverser needs %1$@ to modify your scrolling. In System Settings, click + to add Scroll Reverser, then choose “%2$@”.", @"1=`System & App Protection Override`, 2=`Override System Protections` (macOS 27.3 and later)"), protectionOverridePaneName(), option];
+    }
+    NSView *const axView=[self permissionViewWithDescription:description button:self.axButton];
     [self.axButton bind:NSEnabledBinding toObject:permissions withKeyPath:PermissionsManagerKeyAccessibilityEnabled options:negated()];
     [axView bind:NSHiddenBinding toObject:permissions withKeyPath:@"accessibilityRequired" options:negated()];
 
