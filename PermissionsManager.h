@@ -22,6 +22,8 @@ extern NSString *const PermissionsManagerKeyHasAllRequiredPermissions;
 @property (readonly, getter=isAccessibilityRequired) BOOL accessibilityRequired;
 @property (readonly, getter=isAccessibilityEnabled) BOOL accessibilityEnabled;
 @property (readonly, getter=isAccessibilityRequested) BOOL accessibilityRequested;
+// macOS 27.3 and later: the permission is granted in System & App Protection Override, where the user must add the app
+@property (readonly, getter=isProtectionOverrideRequired) BOOL protectionOverrideRequired;
 
 @end
 
