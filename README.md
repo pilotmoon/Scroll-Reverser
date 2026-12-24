@@ -12,7 +12,7 @@ Downloads are also available in the GitHub releases tab.
 
 ### How it works
 
-Scroll Reverser installs an event tap, which gives it access to the stream of scroll events. The main documentation about event taps is [Quartz Event Services](https://developer.apple.com/documentation/coregraphics/quartz-event-services?language=objc). The tap needs Accessibility permission.
+Scroll Reverser installs an event tap, which gives it access to the stream of scroll events. The main documentation about event taps is [Quartz Event Services](https://developer.apple.com/documentation/coregraphics/quartz-event-services?language=objc). The tap needs Accessibility permission. On macOS 27.3 and later, that permission is granted in Privacy & Security › System & App Protection Override, where the user adds the app with + and chooses Override System Protections.
 
 Each scroll event is attributed to a source based on the available information:
 

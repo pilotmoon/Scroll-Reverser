@@ -101,8 +101,13 @@ static NSString *const PrefsHasRequestedAccessibilityPermission=@"HasRequestedAc
     [self willChangeValueForKey:@"accessibilityRequested"];
     [[NSUserDefaults standardUserDefaults] setBool:YES forKey:PrefsHasRequestedAccessibilityPermission];
     [self didChangeValueForKey:@"accessibilityRequested"];
-    [self checkAccessibilityWithPrompt:YES];
-
+    if (self.protectionOverrideRequired) {
+        // macOS 27.3 shows no prompt and doesn't list the app, so take the user to the pane to add it
+        [self openAccessibilityPrefs];
+    }
+    else {
+        [self checkAccessibilityWithPrompt:YES];
+    }
 }
 
 - (void)openAccessibilityPrefs
@@ -119,6 +124,12 @@ static NSString *const PrefsHasRequestedAccessibilityPermission=@"HasRequestedAc
     else {
         return NO;
     }
+}
+
+// On macOS 27.3 and later the Privacy_Accessibility pane is System & App Protection Override
+- (BOOL)isProtectionOverrideRequired
+{
+    return [[NSProcessInfo processInfo] isOperatingSystemAtLeastVersion:(NSOperatingSystemVersion){27, 3, 0}];
 }
 
 - (BOOL)isAccessibilityRequested

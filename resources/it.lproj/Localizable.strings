@@ -85,6 +85,9 @@
 /* 1=`Accessibility` */
 "Open %1$@ preferences" = "Apri impostazioni %1$@";
 
+/* corresponds to the Override System Protections choice offered when adding an app to System & App Protection Override (macOS 27.3 and later) */
+"Override System Protections" = "Ignora protezioni di sistema";
+
 /* Source info: label before the location of an app */
 "Path:" = "Percorso:";
 
@@ -111,6 +114,9 @@
 
 /* No comment provided by engineer. */
 "Scroll Reverser is now running!" = "Scroll Reverser è ora in esecuzione!";
+
+/* TODO:TRANSLATE — 1=`System & App Protection Override`, 2=`Override System Protections` (macOS 27.3 and later) */
+"Scroll Reverser needs %1$@ to modify your scrolling. In System Settings, click + to add Scroll Reverser, then choose “%2$@”." = "Scroll Reverser needs %1$@ to modify your scrolling. In System Settings, click + to add Scroll Reverser, then choose “%2$@”.";
 
 /* No comment provided by engineer. */
 "Scroll Reverser needs Accessibility permission to modify your scrolling." = "Scroll Reverser necessita del permesso Accessibilità per modificare lo scorrimento.";
@@ -141,6 +147,9 @@
 
 /* Sources table column header: scroll wheel step size */
 "Step size" = "Dimensione passo";
+
+/* corresponds to System & App Protection Override in system Privacy settings (macOS 27.3 and later) */
+"System & App Protection Override" = "Ignora protezioni di sistema e app";
 
 /* Source info: label before the direction the system delivers the source's scrolling in, such as Natural */
 "System direction:" = "Verso di sistema:";
