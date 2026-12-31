@@ -35,6 +35,11 @@ static ScrollPhase _momentumPhaseForEvent(CGEventRef event)
     }
 }
 
+static void _negateDoubleValueField(CGEventRef event, CGEventField field)
+{
+    CGEventSetDoubleValueField(event, field, -CGEventGetDoubleValueField(event, field));
+}
+
 static CGEventRef _callback(CGEventTapProxy proxy,
                            CGEventType type,
                            CGEventRef eventRef,
@@ -150,6 +155,17 @@ static CGEventRef _callback(CGEventTapProxy proxy,
             if (ioHidEventRef) {
                 IOHIDEventSetFloatValue(ioHidEventRef, kIOHIDEventFieldScrollX, iohid_axis2*hmul);
             }
+        }
+
+        /* iPhone Mirroring reads the accelerated and raw deltas, which don't follow the values set above.
+         Only their direction is changed, not the step size. */
+        if (reverseVertical) {
+            _negateDoubleValueField(eventRef, kCGScrollWheelEventAcceleratedDeltaAxis1);
+            _negateDoubleValueField(eventRef, kCGScrollWheelEventRawDeltaAxis1);
+        }
+        if (reverseHorizontal) {
+            _negateDoubleValueField(eventRef, kCGScrollWheelEventAcceleratedDeltaAxis2);
+            _negateDoubleValueField(eventRef, kCGScrollWheelEventRawDeltaAxis2);
         }
 
         if (ioHidEventRef) {
